@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>你的天选城市 - 灵魂匹配测试</title>
+    <meta name="description" content="宇宙已为你标记了一座城市。通过五行、星座、塔罗等多维度灵魂测试，找到与你灵魂共振的天选城市。">
+    <meta name="keywords" content="天选城市,灵魂测试,星座匹配,五行测试,塔罗占卜,城市匹配">
+    <meta name="author" content="天选城市">
+    <!-- Open Graph 社交分享标签 -->
+    <meta property="og:title" content="你的天选城市 - 灵魂匹配测试">
+    <meta property="og:description" content="宇宙已为你标记了一座城市。通过五行、星座、塔罗等多维度灵魂测试，找到属于你的天选城市。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="og-image.png">
+    <!-- 微信分享适配 -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="你的天选城市 - 灵魂匹配测试">
+    <meta name="twitter:description" content="宇宙已为你标记了一座城市。通过多维度灵魂测试，找到与你灵魂共振的天选城市。">
+    <!-- 主题色 -->
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- ===== 访问统计（轻量级、隐私友好） =====
+         默认使用本地 localStorage 简易计数 + 控制台输出，
+         如需接入百度统计/Google Analytics/Umami，
+         在下方 STATS_TOKEN 填入对应 ID 即可启用 -->
+    <script>
+    (function(){
+      try {
+        // 1) 本地访问计数（每个浏览器独立）
+        var pv = parseInt(localStorage.getItem('siteVisitCount') || '0') + 1;
+        localStorage.setItem('siteVisitCount', pv);
+        var firstVisit = localStorage.getItem('firstVisitTime');
+        if (!firstVisit) {
+          localStorage.setItem('firstVisitTime', new Date().toISOString());
+        }
+        // 2) 预留：百度统计 / Google Analytics / Umami 钩子（若需要在此填入）
+        // var BAIDU_TOKEN = ''; if (BAIDU_TOKEN) { /* 加载脚本 */ }
+      } catch(e) {}
+    })();
+    </script>
+</head>
+<body>
+    <!-- 页面加载遮罩 -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">星辰正在连接...</p>
+        </div>
+    </div>
+
+    <!-- 星空粒子背景 -->
+    <canvas id="starCanvas"></canvas>
+    
+    <div class="container">
+        <!-- 头部标题区域 -->
+        <header class="header">
+            <h1 class="main-title">你的天选城市</h1>
+            <p class="subtitle">宇宙已为你标记了一座城市...</p>
+        </header>
+
+        <!-- 邀请码输入区域 -->
+        <div class="invite-card">
+            <!-- 错误提示区域 -->
+            <div class="error-message" id="errorMessage"></div>
+            
+            <div class="input-section">
+                <label class="input-label">邀请码</label>
+                <input 
+                    type="text" 
+                    class="invite-input" 
+                    id="inviteCode"
+                    placeholder="请输入 12 位邀请码（区分大小写）"
+                    maxlength="12"
+                >
+            </div>
+            
+            <button class="submit-btn" id="submitBtn">开启灵魂匹配</button>
+            
+            <a href="https://m.tb.cn/h.RXyMjw3?tk=NKGT5G7FXib" target="_blank" rel="noopener" class="get-code-link" id="getCodeLink">
+                还没有邀请码？点击获取 →
+            </a>
+        </div>
+
+        <!-- 城市列表区域 -->
+        <div class="city-section">
+            <p class="section-title">✦ 他们找到了自己的天选城市</p>
+            
+            <div class="city-list" id="cityList">
+                <!-- 城市卡片将通过JS动态生成 -->
+            </div>
+            
+            <button class="refresh-btn" id="refreshBtn">换一批 ↻</button>
+            
+            <p class="share-text">
+                查看好友的测试结果？ <a href="#" class="share-link" id="shareLink">输入分享链接</a>
+            </p>
+        </div>
+
+        <!-- 底部装饰 -->
+        <footer class="footer">
+            <div class="footer-decoration"></div>
+            <p class="footer-text">✦ 星辰指引你的归属之地 ✦</p>
+        </footer>
+    </div>
+
+    <!-- 分享链接弹窗 -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>输入分享链接</h3>
+                <button class="modal-close" id="modalClose">×</button>
+            </div>
+            <input type="text" class="modal-input" id="shareLinkInput" placeholder="请粘贴好友的分享链接">
+            <button class="modal-btn" id="shareLinkBtn">查看结果</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

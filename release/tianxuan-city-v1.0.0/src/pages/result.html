@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>天选城市 - 你的灵魂匹配报告</title>
+    <meta name="description" content="你的灵魂匹配报告已生成！查看你的天选城市、灵魂能量画像、五行命理解析和塔罗牌解读。">
+    <meta name="robots" content="noindex">
+    <!-- Open Graph -->
+    <meta property="og:title" content="我找到了我的天选城市！">
+    <meta property="og:description" content="通过灵魂匹配测试，我发现了命中注定的城市。快来测测你的天选城市吧！">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="og-image.png">
+    <!-- 微信分享适配 -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="我找到了我的天选城市！">
+    <meta name="twitter:description" content="通过灵魂匹配测试，我发现了命中注定的城市。快来测测你的天选城市吧！">
+    <!-- 主题色 -->
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="stylesheet" href="result.css">
+    <!-- ===== 访问统计 ===== -->
+    <script>
+    (function(){
+      try {
+        var pv = parseInt(localStorage.getItem('resultPageViews') || '0') + 1;
+        localStorage.setItem('resultPageViews', pv);
+        // 完成测试人数计数（首次到达结果页才计数）
+        var completed = sessionStorage.getItem('quizCompleted');
+        if (completed === 'true' && !sessionStorage.getItem('completionCounted')) {
+          var total = parseInt(localStorage.getItem('totalCompletions') || '0') + 1;
+          localStorage.setItem('totalCompletions', total);
+          sessionStorage.setItem('completionCounted', '1');
+        }
+      } catch(e) {}
+    })();
+    </script>
+</head>
+<body>
+    <!-- 页面加载骨架屏 -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">生成你的灵魂报告...</p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- 返回首页 -->
+        <a href="index.html" class="back-home-btn" id="backHomeBtn">← 首页</a>
+
+        <!-- 城市标志性图片/插画 -->
+        <div class="city-image-section" id="cityImageSection">
+            <div class="city-image-placeholder">
+                <span class="city-icon">🏙</span>
+                <span class="city-label">YOUR DESTINY CITY</span>
+            </div>
+            <div class="city-image-overlay"></div>
+        </div>
+
+        <!-- 顶部城市信息 -->
+        <section class="hero-section">
+            <p class="hero-label">YOUR DESTINY CITY</p>
+            <h1 class="city-name" id="cityName">杭州</h1>
+            <p class="city-country" id="cityCountry">中国</p>
+
+            <div class="resonance-score">
+                <span class="score-number" id="scoreNumber">95</span>
+                <span class="score-percent">%</span>
+            </div>
+            <p class="score-label">灵魂共振指数</p>
+
+            <div class="tag-list" id="tagList">
+                <!-- 标签通过JS动态生成 -->
+            </div>
+        </section>
+
+        <!-- 命运总览 -->
+        <section class="report-card" id="fateOverview">
+            <div class="card-header">
+                <span class="card-icon">💧</span>
+                <h2 class="card-title">命运总览</h2>
+            </div>
+            <p class="card-text" id="fateText"></p>
+        </section>
+
+        <!-- 灵魂能量画像 -->
+        <section class="report-card" id="energyProfile">
+            <div class="card-header">
+                <span class="card-icon">◐</span>
+                <h2 class="card-title">灵魂能量画像</h2>
+            </div>
+            <p class="card-subtitle">你的10维能量频率分布</p>
+            
+            <!-- 顶部3个能量 -->
+            <div class="energy-top3" id="energyTop3">
+                <!-- 通过JS动态生成 -->
+            </div>
+
+            <!-- 能量条列表 -->
+            <div class="energy-bars" id="energyBars">
+                <!-- 通过JS动态生成 -->
+            </div>
+        </section>
+
+        <!-- 元素属性解析 -->
+        <section class="report-card" id="elementSection">
+            <div class="card-header">
+                <span class="card-icon">◑</span>
+                <h2 class="card-title">元素属性解析</h2>
+            </div>
+            <p class="element-identity" id="elementIdentity"></p>
+            
+            <div class="sub-section">
+                <h3 class="sub-title">核心特质</h3>
+                <p class="card-text" id="elementCore"></p>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-title">✦ 你的光面</h3>
+                <p class="card-text" id="elementLight"></p>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-title">✦ 你的暗面</h3>
+                <p class="card-text" id="elementDark"></p>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-title">🏙 城市连接</h3>
+                <p class="card-text" id="elementCity"></p>
+            </div>
+        </section>
+
+        <!-- 星座能量解析 -->
+        <section class="report-card" id="zodiacSection">
+            <div class="card-header">
+                <span class="card-icon">✧</span>
+                <h2 class="card-title">星座能量解析</h2>
+            </div>
+            <div class="zodiac-tags" id="zodiacTags">
+                <!-- 通过JS动态生成 -->
+            </div>
+            <p class="card-text" id="zodiacText"></p>
+        </section>
+
+        <!-- 塔罗牌解读 -->
+        <section class="report-card" id="tarotSection">
+            <div class="card-header">
+                <span class="card-icon">▣</span>
+                <h2 class="card-title">塔罗牌解读</h2>
+            </div>
+            <div class="tarot-card-display">
+                <p class="tarot-arcana" id="tarotArcana">ARCANA XVIII</p>
+                <h3 class="tarot-name" id="tarotName">「月亮」</h3>
+                <p class="tarot-meaning" id="tarotMeaning">潜意识</p>
+                <p class="tarot-keywords" id="tarotKeywords">直觉、梦境、未知的深渊</p>
+            </div>
+            <p class="card-text" id="tarotText"></p>
+        </section>
+
+        <!-- 五行命理解析 -->
+        <section class="report-card" id="wuxingSection">
+            <div class="card-header">
+                <span class="card-icon">◉</span>
+                <h2 class="card-title">五行命理解析</h2>
+            </div>
+            <div class="wuxing-tags" id="wuxingTags">
+                <!-- 通过JS动态生成 -->
+            </div>
+            
+            <div class="sub-section">
+                <h3 class="sub-title">五行本质</h3>
+                <p class="card-text" id="wuxingEssence"></p>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-title">性格深析</h3>
+                <p class="card-text" id="wuxingPersonality"></p>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-title">🏙 城市五行匹配</h3>
+                <p class="card-text" id="wuxingCity"></p>
+            </div>
+        </section>
+
+        <!-- 能量频率解读 -->
+        <section class="report-card" id="frequencySection">
+            <div class="card-header">
+                <span class="card-icon">◈</span>
+                <h2 class="card-title">能量频率解读</h2>
+            </div>
+            <div class="frequency-display">
+                <p class="frequency-label">YOUR FREQUENCY</p>
+                <h3 class="frequency-name" id="frequencyName">诗意之泉</h3>
+            </div>
+            <p class="card-text" id="frequencyText"></p>
+        </section>
+
+        <!-- 职业发展指引 -->
+        <section class="report-card" id="careerSection">
+            <div class="card-header">
+                <span class="card-icon">◆</span>
+                <h2 class="card-title">职业发展指引</h2>
+            </div>
+            <div class="career-tags" id="careerTags">
+                <!-- 通过JS动态生成 -->
+            </div>
+            <p class="card-text" id="careerText"></p>
+        </section>
+
+        <!-- 城市灵魂档案 -->
+        <section class="report-card" id="citySoulSection">
+            <div class="card-header">
+                <span class="card-icon">◎</span>
+                <h2 class="card-title">城市灵魂档案</h2>
+            </div>
+            <div class="sub-section">
+                <p class="soul-label">城市气质</p>
+                <h3 class="soul-traits" id="soulTraits">诗意、浪漫、科技新贵</h3>
+            </div>
+            <p class="card-text" id="soulText"></p>
+        </section>
+
+        <!-- 其他缘分城市 -->
+        <section class="other-cities-section">
+            <p class="section-label">其他缘分城市</p>
+            <div class="other-cities-list" id="otherCities">
+                <!-- 通过JS动态生成 -->
+            </div>
+        </section>
+
+        <!-- 分享引导 -->
+        <section class="share-section">
+            <div class="share-card">
+                <div class="share-header">
+                    <h3 class="share-title">✦ 分享你的天选城市</h3>
+                </div>
+                <p class="share-desc">把你的灵魂匹配报告分享给好友，看看他们的天选城市是哪里</p>
+            </div>
+        </section>
+
+        <!-- 底部按钮 -->
+        <section class="bottom-actions">
+            <button class="action-btn screenshot-btn" id="screenshotBtn">📸 生成分享卡片</button>
+            <button class="action-btn copy-btn" id="copyBtn">复制分享链接</button>
+            <button class="action-btn restart-btn" id="restartBtn">新的测试</button>
+        </section>
+
+        <!-- 截图分享卡片弹层 -->
+        <div class="share-card-container" id="shareCardContainer">
+            <div class="share-card-preview" id="shareCardPreview"></div>
+            <div class="share-card-actions">
+                <button class="share-save-btn" id="shareSaveBtn">💾 保存图片</button>
+                <button class="share-close-btn" id="shareCloseBtn">关闭</button>
+            </div>
+        </div>
+
+        <!-- 底部装饰 -->
+        <footer class="result-footer">
+            <p class="footer-text">✦ 你的天选城市 ✦</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script>
+        // CDN 备用方案：如果 jsdelivr 加载失败，尝试 unpkg
+        if (typeof html2canvas === 'undefined') {
+            var s = document.createElement('script');
+            s.src = 'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js';
+            document.head.appendChild(s);
+        }
+    </script>
+    <script src="result.js"></script>
+</body>
+</html>

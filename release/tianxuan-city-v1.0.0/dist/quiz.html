@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>天选城市 - 灵魂匹配答题</title>
+    <meta name="description" content="回答17道灵魂拷问，让星辰为你指引命运中的天选城市。五行、星座、塔罗多维度匹配。">
+    <meta name="robots" content="noindex">
+    <!-- Open Graph -->
+    <meta property="og:title" content="天选城市 - 灵魂匹配答题">
+    <meta property="og:description" content="回答17道灵魂拷问，让星辰为你指引命运中的天选城市。">
+    <meta property="og:type" content="website">
+    <!-- 主题色 -->
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="stylesheet" href="quiz.css">
+    <!-- ===== 访问统计 ===== -->
+    <script>
+    (function(){
+      try {
+        var pv = parseInt(localStorage.getItem('quizPageViews') || '0') + 1;
+        localStorage.setItem('quizPageViews', pv);
+      } catch(e) {}
+    })();
+    </script>
+</head>
+<body>
+    <!-- 页面加载遮罩 -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">加载题目中...</p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- 返回首页 -->
+        <a href="index.html" class="back-home-btn" id="backHomeBtn">← 首页</a>
+        
+        <div class="quiz-page active">
+            <!-- 顶部进度条 -->
+            <header class="quiz-header">
+                <div class="progress-info">
+                    <span class="progress-text">
+                        <span id="currentNum">01</span> / <span id="totalNum">17</span>
+                    </span>
+                    <span class="progress-title" id="categoryName">城市范围</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <!-- 答题进度圆点导航 -->
+                <div class="progress-dots" id="progressDots"></div>
+            </header>
+
+            <!-- 题目内容区域 -->
+            <main class="quiz-content" id="quizContent">
+                <!-- 题目将通过JS动态渲染 -->
+            </main>
+
+            <!-- 底部导航 -->
+            <footer class="quiz-footer">
+                <button class="nav-btn prev-btn hidden" id="backBtn">
+                    ← <span id="backText">返回范围选择</span>
+                </button>
+                <button class="nav-btn next-btn" id="nextBtn" disabled>
+                    <span id="nextText">下一步</span> →
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 计算结果中遮罩 -->
+    <div class="calculating-overlay" id="calculatingOverlay">
+        <div class="calculating-icon">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" stroke="#667eea" stroke-width="2" opacity="0.3">
+                    <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="8s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="50" cy="50" r="35" stroke="#764ba2" stroke-width="2" opacity="0.5">
+                    <animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="6s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="50" cy="50" r="25" stroke="#f093fb" stroke-width="2" opacity="0.7">
+                    <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="4s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="50" cy="50" r="8" fill="#667eea">
+                    <animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+                </circle>
+            </svg>
+        </div>
+        <h2 class="calculating-title">正在计算你的城市...</h2>
+        <p class="calculating-subtitle">星辰正在为你指引方向</p>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>

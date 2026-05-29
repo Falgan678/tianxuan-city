@@ -1,0 +1,1121 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #0a0a0f;
+    color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+}
+
+/* ===== 顶部英雄区域 ===== */
+.hero-section {
+    text-align: center;
+    padding: 50px 20px 30px;
+}
+
+.hero-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.city-name {
+    font-size: 48px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 4px;
+    letter-spacing: 4px;
+}
+
+.city-country {
+    font-size: 14px;
+    color: #9ca3af;
+    margin-bottom: 30px;
+}
+
+.resonance-score {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.score-number {
+    font-size: 72px;
+    font-weight: 300;
+    color: #ffffff;
+    line-height: 1;
+    font-family: 'Georgia', serif;
+}
+
+.score-percent {
+    font-size: 28px;
+    font-weight: 300;
+    color: #9ca3af;
+    margin-left: 4px;
+}
+
+.score-label {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 24px;
+}
+
+/* 标签列表 */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.tag-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tag-item.wuxing {
+    background: rgba(147, 130, 220, 0.1);
+    border: 1px solid rgba(147, 130, 220, 0.3);
+    color: #7c5cc4;
+}
+
+.tag-item.zodiac {
+    background: rgba(79, 70, 229, 0.08);
+    border: 1px solid rgba(79, 70, 229, 0.25);
+    color: #5b52d0;
+}
+
+.tag-item.tarot {
+    background: rgba(234, 179, 8, 0.1);
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    color: #b8860b;
+}
+
+.tag-item.frequency {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: #7c3aed;
+}
+
+/* ===== 报告卡片通用样式 ===== */
+.report-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    animation: fadeInUp 0.5s ease;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 滚动触发渐入动画 */
+.report-card,
+.other-cities-section,
+.share-section,
+.bottom-actions {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.report-card.visible,
+.other-cities-section.visible,
+.share-section.visible,
+.bottom-actions.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 逐个卡片延迟 */
+.report-card:nth-child(2) { transition-delay: 0s; }
+.report-card:nth-child(3) { transition-delay: 0.05s; }
+.report-card:nth-child(4) { transition-delay: 0.1s; }
+.report-card:nth-child(5) { transition-delay: 0.15s; }
+.report-card:nth-child(6) { transition-delay: 0.2s; }
+.report-card:nth-child(7) { transition-delay: 0.25s; }
+.report-card:nth-child(8) { transition-delay: 0.3s; }
+
+/* Hero区域入场动画 */
+.hero-section {
+    animation: heroFadeIn 0.8s ease forwards;
+}
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 共振分数数字动画 */
+.score-number {
+    animation: scorePopIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+@keyframes scorePopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.card-icon {
+    font-size: 18px;
+    color: #a5b4fc;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.card-subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 16px;
+}
+
+.card-text {
+    font-size: 14px;
+    color: #9ca3af;
+    line-height: 1.8;
+}
+
+.sub-section {
+    margin-top: 20px;
+}
+
+.sub-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+/* ===== 灵魂能量画像 ===== */
+.energy-top3 {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.energy-top-item {
+    flex: 1;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.energy-top-item:first-child {
+    background: rgba(34, 197, 94, 0.06);
+    border-color: rgba(34, 197, 94, 0.2);
+}
+
+.energy-top-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.energy-top-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 2px;
+}
+
+.energy-top-name {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* 能量条 */
+.energy-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.energy-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.energy-bar-icon {
+    font-size: 14px;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.energy-bar-name {
+    font-size: 13px;
+    color: #9ca3af;
+    width: 65px;
+    flex-shrink: 0;
+}
+
+.energy-bar-track {
+    flex: 1;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.energy-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+    background: linear-gradient(90deg, #4a4a6a, #667eea);
+}
+
+.energy-bar-value {
+    font-size: 13px;
+    color: #6b7280;
+    width: 28px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* ===== 元素属性解析 ===== */
+.element-identity {
+    font-size: 16px;
+    font-weight: 600;
+    color: #60a5fa;
+    margin-bottom: 16px;
+}
+
+/* ===== 星座能量解析 ===== */
+.zodiac-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.zodiac-tag {
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.zodiac-tag.sign {
+    background: rgba(79, 70, 229, 0.08);
+    border: 1px solid rgba(79, 70, 229, 0.25);
+    color: #5b52d0;
+}
+
+.zodiac-tag.planet {
+    background: rgba(75, 85, 99, 0.08);
+    border: 1px solid rgba(75, 85, 99, 0.25);
+    color: #4b5563;
+}
+
+.zodiac-tag.house {
+    background: rgba(75, 85, 99, 0.08);
+    border: 1px solid rgba(75, 85, 99, 0.25);
+    color: #4b5563;
+}
+
+.zodiac-tag.keyword {
+    background: rgba(234, 179, 8, 0.1);
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    color: #b8860b;
+}
+
+/* ===== 塔罗牌解读 ===== */
+.tarot-card-display {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tarot-arcana {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #6b7280;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.tarot-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+}
+
+.tarot-meaning {
+    font-size: 15px;
+    color: #f59e0b;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.tarot-keywords {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* ===== 五行命理解析 ===== */
+.wuxing-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.wuxing-tag {
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.wuxing-tag.element {
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    color: #2563eb;
+}
+
+.wuxing-tag.direction {
+    background: rgba(75, 85, 99, 0.08);
+    border: 1px solid rgba(75, 85, 99, 0.25);
+    color: #4b5563;
+}
+
+.wuxing-tag.season {
+    background: rgba(75, 85, 99, 0.08);
+    border: 1px solid rgba(75, 85, 99, 0.25);
+    color: #4b5563;
+}
+
+/* ===== 能量频率解读 ===== */
+.frequency-display {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.frequency-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #6b7280;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.frequency-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+/* ===== 职业发展指引 ===== */
+.career-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.career-tag {
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    color: #0891b2;
+}
+
+/* ===== 城市灵魂档案 ===== */
+.soul-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.soul-traits {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 16px;
+}
+
+/* ===== 其他缘分城市 ===== */
+.other-cities-section {
+    margin-bottom: 16px;
+}
+
+.section-label {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 12px;
+}
+
+.other-cities-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.other-city-item {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.other-city-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.other-city-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.other-city-country {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.other-city-match {
+    font-size: 14px;
+    color: #667eea;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+/* ===== 分享区域 ===== */
+.share-section {
+    margin-bottom: 16px;
+}
+
+.share-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.share-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.share-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.share-desc {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 0;
+}
+
+/* ===== 底部按钮 ===== */
+.bottom-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.copy-btn {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #1a1a2e;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.copy-btn:hover {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.restart-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #9ca3af;
+}
+
+.restart-btn:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+/* ===== 底部装饰 ===== */
+.result-footer {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.footer-text {
+    font-size: 12px;
+    color: #6b7280;
+    letter-spacing: 2px;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3a3a4a;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a5a6a;
+}
+
+/* ===== 复制成功提示 ===== */
+.copy-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(34, 197, 94, 0.9);
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.copy-toast.show {
+    opacity: 1;
+}
+
+/* ===== 回看模式横幅 ===== */
+.replay-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.95), rgba(59, 130, 246, 0.95));
+    backdrop-filter: blur(10px);
+    padding: 12px 20px;
+    text-align: center;
+    animation: slideDown 0.4s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.replay-banner.fade-out {
+    animation: slideUp 0.5s ease forwards;
+}
+
+.replay-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.replay-icon {
+    font-size: 18px;
+}
+
+.replay-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 380px) {
+    .city-name {
+        font-size: 40px;
+    }
+    
+    .score-number {
+        font-size: 60px;
+    }
+    
+    .report-card {
+        padding: 20px;
+    }
+    
+    .energy-top-item {
+        padding: 12px 8px;
+    }
+    
+    .energy-top-value {
+        font-size: 20px;
+    }
+}
+
+/* ===== 页面加载遮罩 ===== */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0a0f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    border-top-color: #667eea;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loader-text {
+    font-size: 14px;
+    color: #9ca3af;
+    letter-spacing: 1px;
+}
+
+/* ===== 返回首页按钮 ===== */
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 8px 16px;
+    color: #9ca3af;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.back-home-btn:hover {
+    color: #ffffff;
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.15);
+}
+
+/* ===== 截图分享按钮 ===== */
+.screenshot-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.screenshot-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+}
+
+/* ===== 截图分享卡片容器 ===== */
+.share-card-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    padding: 20px;
+}
+
+.share-card-container.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.share-card-preview {
+    max-width: 375px;
+    width: 100%;
+    max-height: 60vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.share-card-preview img {
+    width: 100%;
+    border-radius: 16px;
+    display: block;
+}
+
+.share-card-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.share-card-actions button {
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.share-save-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: #ffffff;
+}
+
+.share-save-btn:hover {
+    opacity: 0.9;
+}
+
+.share-close-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.share-close-btn:hover {
+    border-color: #ffffff;
+}
+
+/* ===== 城市图片区域 ===== */
+.city-image-section {
+    width: 100%;
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    position: relative;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.city-image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.city-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(transparent, rgba(10, 10, 15, 0.8));
+}
+
+.city-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.city-image-placeholder .city-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+    opacity: 0.6;
+}
+
+.city-image-placeholder .city-label {
+    font-size: 13px;
+    color: #9ca3af;
+    letter-spacing: 2px;
+}
+
+/* 城市插画装饰 */
+.city-image-placeholder::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 80%;
+    height: 60%;
+    background: 
+        radial-gradient(ellipse at 20% 80%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(240, 147, 251, 0.08) 0%, transparent 70%);
+}
+
+/* ===== 截图分享卡片（用于 html2canvas 渲染）===== */
+.screenshot-card {
+    width: 375px;
+    background: #0a0a0f;
+    padding: 32px 24px;
+    color: #ffffff;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.screenshot-card .sc-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.screenshot-card .sc-city {
+    font-size: 40px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 4px;
+    letter-spacing: 4px;
+}
+
+.screenshot-card .sc-country {
+    font-size: 14px;
+    color: #9ca3af;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.screenshot-card .sc-score-wrap {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.screenshot-card .sc-score {
+    font-size: 64px;
+    font-weight: 300;
+    font-family: 'Georgia', serif;
+    line-height: 1;
+}
+
+.screenshot-card .sc-score-unit {
+    font-size: 24px;
+    color: #9ca3af;
+    margin-left: 2px;
+}
+
+.screenshot-card .sc-score-label {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+.screenshot-card .sc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.screenshot-card .sc-tag {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    background: rgba(102, 126, 234, 0.15);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    color: #a5b4fc;
+}
+
+.screenshot-card .sc-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.3), transparent);
+    margin: 20px 0;
+}
+
+.screenshot-card .sc-traits {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.screenshot-card .sc-traits-label {
+    font-size: 11px;
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+
+.screenshot-card .sc-traits-value {
+    font-size: 15px;
+    color: #e5e7eb;
+    font-weight: 500;
+}
+
+.screenshot-card .sc-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.screenshot-card .sc-footer-text {
+    font-size: 12px;
+    color: #6b7280;
+    letter-spacing: 2px;
+}
+
+.screenshot-card .sc-qr-hint {
+    font-size: 11px;
+    color: #4b5563;
+    margin-top: 8px;
+}
+
+/* ===== 页面跳转过渡动画 ===== */
+body {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+body.page-leaving {
+    opacity: 0;
+    transform: scale(0.98);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}

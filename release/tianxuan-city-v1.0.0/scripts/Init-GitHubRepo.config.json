@@ -1,0 +1,22 @@
+{
+  "$schema": "./Init-GitHubRepo.config.schema.json",
+  "repoName": "tianxuan-city",
+  "description": "天选城市 - 灵魂匹配测试 H5 网站。通过五行、星座、塔罗等多维度灵魂测试，找到与你灵魂共振的天选城市。",
+  "private": false,
+  "defaultBranch": "main",
+  "homepage": "https://gflai.asia",
+  "topics": [
+    "h5",
+    "static-site",
+    "fortune-test",
+    "vanilla-js",
+    "soul-match",
+    "tianxuan-city"
+  ],
+  "commitMessage": "feat: initial commit (v1.0.0)",
+  "remoteName": "origin",
+  "addReadme": true,
+  "addLicense": false,
+  "autoStashOnConflict": true,
+  "excludePrivate": true
+}

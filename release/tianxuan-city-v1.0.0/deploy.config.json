@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "天选城市部署配置",
+  "description": "本项目可部署到任意静态托管平台。下方为各平台的标准配置参数。",
+
+  "deployRoot": "./dist",
+  "indexFile": "index.html",
+  "spaFallback": false,
+
+  "platforms": {
+    "edgeone": {
+      "name": "腾讯云 EdgeOne Pages",
+      "type": "preset / static",
+      "buildCommand": "(无构建)",
+      "outputDir": "dist",
+      "rootRedirect": "index.html",
+      "envVars": {},
+      "advantages": ["免费", "免备案", "全球 CDN", "自动 HTTPS", "国内访问快"]
+    },
+
+    "vercel": {
+      "name": "Vercel",
+      "type": "static",
+      "buildCommand": "(无构建)",
+      "outputDir": "dist",
+      "envVars": {},
+      "vercelJson": {
+        "rewrites": [
+          { "source": "/(.*)", "destination": "/$1" }
+        ]
+      }
+    },
+
+    "netlify": {
+      "name": "Netlify",
+      "type": "static",
+      "buildCommand": "(无构建)",
+      "publish": "dist",
+      "envVars": {}
+    },
+
+    "cloudflare": {
+      "name": "Cloudflare Pages",
+      "type": "static",
+      "buildCommand": "(无构建)",
+      "outputDir": "dist",
+      "envVars": {}
+    },
+
+    "nginx": {
+      "name": "自建 Nginx",
+      "type": "static",
+      "rootDir": "/var/www/tianxuan-city",
+      "config": "见 docs/部署指南.md",
+      "important": "中国大陆服务器（80/443）需要域名 ICP 备案"
+    }
+  },
+
+  "domain": {
+    "primary": "gflai.asia",
+    "alias": ["www.gflai.asia"]
+  },
+
+  "headers": {
+    "Content-Security-Policy": "default-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  }
+}

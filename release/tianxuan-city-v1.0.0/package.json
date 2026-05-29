@@ -1,0 +1,44 @@
+{
+  "name": "tianxuan-city",
+  "version": "1.0.0",
+  "description": "天选城市 - 灵魂匹配测试 H5 网站。通过五行、星座、塔罗等多维度灵魂测试，找到与你灵魂共振的天选城市。",
+  "type": "static",
+  "homepage": "https://gflai.asia",
+  "scripts": {
+    "start": "cd dist && python -m http.server 8000",
+    "serve": "npx serve dist -p 8000",
+    "preview": "npx serve dist -p 8000 -c"
+  },
+  "keywords": [
+    "天选城市",
+    "灵魂测试",
+    "星座匹配",
+    "五行测试",
+    "塔罗占卜",
+    "城市匹配",
+    "H5",
+    "static-site"
+  ],
+  "author": "天选城市",
+  "license": "MIT",
+  "dependencies": {
+  },
+  "devDependencies": {
+  },
+  "external": {
+    "html2canvas": {
+      "version": "1.4.1",
+      "loadVia": "CDN",
+      "url": "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+      "fallback": "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js",
+      "usage": "仅在结果页生成分享卡片时按需加载"
+    }
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Edge versions",
+    "last 2 Safari versions",
+    "iOS >= 12",
+    "Android >= 8"
+  ]
+}
